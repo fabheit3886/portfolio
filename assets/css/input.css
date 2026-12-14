@@ -1,0 +1,65 @@
+@import "tailwindcss" source(none);
+@source "../../index.html";
+@source "../js";
+@plugin "daisyui" {
+  themes: false;
+  include: button, card, navbar;
+}
+@font-face{font-family:Bebas;src:url(../fonts/bebas-neue-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Montserrat;src:url(../fonts/montserrat-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Plex;src:url(../fonts/ibm-plex-mono-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@theme {
+  --font-sans:Montserrat,sans-serif;
+  --font-mono:Plex,monospace;
+  --color-rosebrand:#ed244e;
+  --color-gold:#e6a900;
+  --color-deep:#002a31;
+}
+:root {color-scheme:dark;--radius-field:8px;--border:1px;--btn-noise:none}
+body {background:#001e24;isolation:isolate;position:relative}
+body::before,.ink::before {
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:url(../img/bg.png) 50% 9% / 135% 197% no-repeat;
+  opacity:.21;pointer-events:none
+}
+body::before {opacity:.055;filter:contrast(1.5) brightness(.64) saturate(1.8)}
+.ink {position:relative;isolation:isolate;background-color:var(--color-rosebrand)}
+.ink.amber {background-color:#cf9c04}
+.wrap {width:min(88.2%,1270px);margin-inline:auto}
+.social {display:flex;align-items:center}
+.social a {width:40px;height:44px;display:grid;place-items:center}
+.social a:hover,nav a:hover,dd a:hover {opacity:.8;text-decoration:underline}
+:focus-visible {outline:3px solid white;outline-offset:3px}
+h1,h2,.display {font:400 clamp(2.25rem,7vw,6rem)/1.07 Bebas,sans-serif}
+h1 {font-size:clamp(3rem,7vw,6rem)}
+h2+p,h1+p {font-size:clamp(.94rem,1.7vw,1.5rem);font-weight:700;margin:.3rem 0 1.6rem}
+.btn {display:inline-flex;align-items:center;justify-content:center;height:clamp(50px,4.2vw,60px);font:700 clamp(.8rem,1.2vw,1rem) Plex,monospace;
+  color:white;border-radius:8px;box-shadow:none;text-shadow:none;padding-inline:8px}
+.btn.ink {border:none}
+.line {background:transparent;border:1px solid var(--color-gold)}
+.btn:hover,.switch:hover {filter:brightness(1.14);box-shadow:inset 0 0 0 2px white}
+.tiles {display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}
+.tiles>* ,.switch {display:grid;place-content:center;text-align:center;justify-items:center;
+  border-radius:4px;font:700 clamp(.82rem,1.25vw,1rem) Plex,monospace}
+.tech {grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(82px,20vw,280px)}
+.tech>* {border:1px solid var(--color-rosebrand);font-size:clamp(.69rem,1.7vw,1.5rem)}
+.tech .amber {border:none;font-size:clamp(.9rem,2vw,1.75rem)}
+.switch {position:relative;cursor:pointer;min-height:100px}
+.switch small {position:absolute;top:14px;left:16px}
+dt {font-weight:700;margin-bottom:4px}
+dd {font-size:.87em;overflow-wrap:anywhere}
+@media(min-width:768px){
+  .areas {grid-template-columns:52fr 16fr 16fr 16fr;grid-auto-rows:min(24vw,348px)}
+  .areas .ink {font-size:24px}
+  .tech {grid-template-columns:repeat(100,1fr)}
+  .tech>* {grid-column:span 26}
+  .tech>:first-child {grid-column:span 52}
+  .tech>:is(:nth-child(2),:nth-child(3)){grid-column:span 24}
+  .tech>:nth-child(5){grid-column:span 38}
+  .tech>:nth-child(6){grid-column:span 36}
+  .tech>:last-child {grid-column:span 48}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+[hidden] {display:none}
+footer p {font:400 clamp(1rem,1.65vw,1.5rem) Bebas,sans-serif;color:#ff5476}
+@media(min-width:1024px){main>section:first-child{width:100%}}
