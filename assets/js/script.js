@@ -4,26 +4,27 @@ const projects = [
     title: byId('title').textContent,
     description: byId('description').textContent,
     stack: byId('stack').textContent,
-    demo: byId('demo').href
+    demo: byId('demo').href,
+    repo: 'Kleiwan/FloraWeb---MEG'
   },
   {
     title: 'StudyTrack',
     description: 'Planejamento de estudos com atividades, prazos e catálogo de materiais.',
     stack: 'Python • MySQL',
-    repo: 'StudyTrack'
+    repo: 'fabheit3886/StudyTrack'
   },
   {
     title: 'Dojo Fight Night',
     description: 'Placar de judô e jiu-jitsu com painel do mesário e exibição na TV.',
     stack: 'HTML • CSS • JS',
-    repo: 'Dojo-Fight-Night-System'
+    repo: 'fabheit3886/Dojo-Fight-Night-System'
   },
   {
     title: 'FRNLP Scoreboard',
     description: 'Pontuação e cronometragem de lutas de jiu-jitsu em tempo real.',
     stack: 'HTML • CSS • JS',
     demo: 'https://frnlp-scoreboard-system.vercel.app/',
-    repo: 'frnlp-scoreboard-system'
+    repo: 'fabheit3886/frnlp-scoreboard-system'
   }
 ];
 
@@ -34,6 +35,11 @@ function setLink(id, url) {
   if (url) link.href = url;
   else link.removeAttribute('href');
 }
+
+function setRepository(project) {
+  setLink('repo', project.repo && 'https://github.com/' + project.repo);
+}
+setRepository(projects[current]);
 
 function label(button, index) {
   const number = document.createElement('small');
@@ -56,7 +62,7 @@ projects.slice(1).forEach((_, i) => {
     byId('description').textContent = project.description;
     renderStack(project.stack);
     setLink('demo', project.demo);
-    setLink('repo', project.repo && 'https://github.com/fabheit3886/' + project.repo);
+    setRepository(project);
     if (matchMedia('(max-width: 767px)').matches) byId('projetos').scrollIntoView();
   });
   byId('choices').append(button);

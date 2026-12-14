@@ -28,7 +28,6 @@ body::before {opacity:.045;filter:contrast(1.5) brightness(.64) saturate(1.8)}
 .wrap {width:min(88.2%,1270px);margin-inline:auto}
 .social {display:flex;align-items:center}
 .social a {width:40px;height:44px;display:grid;place-items:center}
-dd a:hover {opacity:.8;text-decoration:underline}
 :focus-visible {outline:3px solid white;outline-offset:3px}
 h1,h2,.display {font:400 clamp(2.25rem,7vw,6rem)/1.07 Bebas,sans-serif}
 h1 {font-size:clamp(3rem,7vw,6rem)}
@@ -62,11 +61,35 @@ dd {font-size:.87em;overflow-wrap:anywhere}
 [hidden] {display:none}
 footer p {font:400 clamp(1rem,1.65vw,1.5rem) Bebas,sans-serif;color:#ff5476}
 @media(min-width:1024px){main>section:first-child{width:100%}}
-@font-face{font-family:Subrayada;src:url(../fonts/montserrat-subrayada-latin-400-normal.woff2);font-display:swap}
-nav{font:400 14px Subrayada,sans-serif}
-nav a:hover{color:var(--color-rosebrand)}
-.social img{opacity:.8;transition:opacity .2s}
-.social a:hover img{opacity:1}
+nav{font:700 14px Montserrat,sans-serif}
+nav a,#sobre dd a {
+  position:relative;
+  display:inline-block;
+  max-width:100%;
+  text-decoration:none;
+  transition:transform .22s ease;
+}
+#sobre dd a {transform-origin:left center}
+nav a::after,#sobre dd a::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 -2px;
+  height:2px;
+  background:currentColor;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .25s ease;
+}
+nav a::after{bottom:9px}
+.social img{opacity:.8}
+img{transition:transform .25s ease,opacity .2s}
+@media (hover:hover) {
+  nav a:hover{transform:scale(1.08)}
+  #sobre dd a:hover,#sobre .btn:hover{transform:scale(1.04)}
+  nav a:hover::after,#sobre dd a:hover::after{transform:scaleX(1)}
+  a:hover img,.areas button:hover img{transform:scale(1.08);opacity:1}
+  main img[src*="/perfil/"]:hover{transform:scale(1.035)}
+}
 .btn,.switch,.tech li{transition:transform .2s,opacity .2s,border-color .2s,background-color .2s}
 .btn:hover{transform:translateY(-2px);opacity:.88}
 .btn.line:hover{background:#e6a90024}
