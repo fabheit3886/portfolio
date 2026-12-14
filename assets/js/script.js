@@ -8,19 +8,19 @@ const projects = [
   },
   {
     title: 'StudyTrack',
-    description: 'Organizador de estudos que reúne atividades, prazos e materiais de uma biblioteca em um único plano.',
+    description: 'Planejamento de estudos com atividades, prazos e catálogo de materiais.',
     stack: 'Python • MySQL',
     repo: 'StudyTrack'
   },
   {
     title: 'Dojo Fight Night',
-    description: 'Placar para judô e jiu-jitsu com controles para a mesa, exibição na TV e cards de resultado para as redes sociais.',
+    description: 'Placar de judô e jiu-jitsu com painel do mesário e exibição na TV.',
     stack: 'HTML • CSS • JS',
     repo: 'Dojo-Fight-Night-System'
   },
   {
     title: 'FRNLP Scoreboard',
-    description: 'Sistema de pontuação e cronometragem para acompanhar lutas de jiu-jitsu em tempo real.',
+    description: 'Pontuação e cronometragem de lutas de jiu-jitsu em tempo real.',
     stack: 'HTML • CSS • JS',
     demo: 'https://frnlp-scoreboard-system.vercel.app/',
     repo: 'frnlp-scoreboard-system'
@@ -54,10 +54,65 @@ projects.slice(1).forEach((_, i) => {
     byId('number').textContent = String(current + 1).padStart(2, '0');
     byId('title').textContent = project.title.toUpperCase();
     byId('description').textContent = project.description;
-    byId('stack').textContent = project.stack;
+    renderStack(project.stack);
     setLink('demo', project.demo);
     setLink('repo', project.repo && 'https://github.com/fabheit3886/' + project.repo);
     if (matchMedia('(max-width: 767px)').matches) byId('projetos').scrollIntoView();
   });
   byId('choices').append(button);
 });
+
+const areas = document.querySelector('.areas');
+const cards = [...areas.children];
+function expandArea(active) {
+  cards.forEach((card, i) => {
+    const expanded = card === active;
+    card.classList.toggle('ink', expanded || (!active && i === 0));
+    card.setAttribute('aria-expanded', String(expanded));
+  });
+}
+expandArea(null);
+cards.forEach(card => {
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && matchMedia('(min-width:768px)').matches) expandArea(card);
+  });
+  card.addEventListener('focus', () => {
+    if (card.matches(':focus-visible')) expandArea(card);
+  });
+  card.addEventListener('click', event => {
+    const close = event.detail > 0 && (event.pointerType !== 'mouse' || innerWidth < 768) && card.getAttribute('aria-expanded') === 'true';
+    expandArea(close ? null : card);
+  });
+});
+areas.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse') expandArea(null);
+});
+areas.addEventListener('focusout', event => {
+  if (!areas.contains(event.relatedTarget)) expandArea(null);
+});
+areas.addEventListener('keydown', event => {
+  if (event.key === 'Escape') expandArea(null);
+});
+
+const skills = document.querySelector('.tech');
+const cells = [...skills.children];
+cells.forEach((cell, i) => {
+  cell.tabIndex = 0;
+  const row = cells.slice(i - i % 3, i - i % 3 + 3);
+  const highlight = () => row.forEach(item => item.classList.toggle('ink', item === cell));
+  const reset = () => row.forEach(item => item.classList.toggle('ink', item.classList.contains('amber')));
+  cell.addEventListener('pointerenter', highlight);
+  cell.addEventListener('pointerleave', reset);
+  cell.addEventListener('focus', highlight);
+  cell.addEventListener('blur', reset);
+});
+
+function renderStack(stack) {
+  const parts = stack.split(/ (•) /).map(text => {
+    const span = document.createElement('span');
+    span.textContent = text;
+    return span;
+  });
+  byId('stack').replaceChildren(...parts);
+}
+renderStack(projects[0].stack);
