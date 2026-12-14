@@ -1,30 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio - Fábio Heitor</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Montserrat+Underline:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fábio Heitor | UX/UI Designer & Web Developer</title>
+  <meta name="description" content="Portfólio de Fábio Heitor, de Natal, RN. Interfaces e sistemas para educação, arborização urbana e competições esportivas.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/script.js" defer></script>
 </head>
-
-<body>
-    <header>
-        <div class="logo">
-            <a href="index.html"><img src="assets/img/icons/logo.svg" alt="Logo Fábio Heitor"></a>
-        </div>
-        <nav class="nav-header">
-            <ul>
-                <li><a href="#skills">SKILLS</a></li>
-                <li><a href="#projetos">PROJETOS</a></li>
-                <li><a href="#sobre">CONTATOS</a></li>
-            </ul>
-        </nav>
+<body class="text-white font-sans">
+<header class="bg-deep" id="inicio">
+  <div class="navbar mx-auto max-w-4xl flex-wrap justify-between px-4 py-2 md:h-20">
+    <a href="#inicio"><img class="w-24 md:w-32" src="assets/img/icons/logo.svg" alt="Fábio.dev"></a>
+    <nav class="order-last flex w-full justify-center gap-7 font-mono text-sm uppercase md:order-none md:w-auto">
+      <a class="py-3" href="#skills">Skills</a>
+      <a class="py-3" href="#projetos">Projetos</a>
+      <a class="py-3" href="#sobre">Contatos</a>
+    </nav>
         <div class="social">
             <a href="https://github.com/fabheit3886" aria-label="GitHub"><img src="assets/img/icons/github.svg"
                     alt="GitHub"></a>
@@ -35,233 +27,87 @@
             <a href="https://www.instagram.com/fabioheitorp_/" aria-label="Instagram"><img
                     src="assets/img/icons/instagram.svg" alt="Instagram"></a>
         </div>
-    </header>
-
-    <section class="hero">
-        <div class="hero-text">
-            <div class="titulo">
-                <h1>FÁBIO HEITOR</h1>
-            </div>
-            <div class="subtitulo">
-                <h3>UX/UI Designer & Web Developer</h3>
-            </div>
-            <div class="hero-article">
-                <p>
-                    Estudante de Informática para Internet no IFRN e de
-                    Tecnologia da Informação com ênfase em Redes de
-                    Computadores no IMD/UFRN.
-                </p>
-                <p>
-                    Estou em desenvolvimento nos meus conhecimentos em programação,
-                    desenvolvimento web e infraestrutura de redes,
-                    combinando formação técnica e aprendizado
-                    contínuo para criar soluções digitais funcionais
-                    e escaláveis.
-                </p>
-            </div>
-            <div class="button">
-                <a href="#projetos" class="botao">Projetos</a>
-                <a href="#sobre" class="botao-dourado">Contato</a>
-            </div>
+  </div>
+</header>
+<main class="wrap grid gap-14 py-10 md:gap-16 md:py-16">
+  <section class="mx-auto flex max-w-[1160px] flex-col-reverse items-center gap-6 md:flex-row md:justify-between">
+    <div class="text-center md:w-[53%] md:text-left">
+      <h1>Fábio Heitor</h1>
+      <p>UX/UI Designer &amp; Web Developer</p>
+      <div class="max-w-[31rem] space-y-5 text-left text-[15px] leading-relaxed font-medium lg:text-lg">
+        <p>Estudante de Informática para Internet no IFRN e de Tecnologia da Informação com ênfase em Redes de Computadores no IMD/UFRN.</p>
+        <p>Crio interfaces e desenvolvo aplicações web. Entre meus projetos estão um mapa de arborização de Natal, uma plataforma de estudos e placares para competições de artes marciais.</p>
+      </div>
+      <div class="mt-8 grid max-w-[430px] grid-cols-2 gap-3 md:gap-7">
+        <a class="btn ink" href="#projetos">Projetos</a>
+        <a class="btn line" href="#sobre">Contato</a>
+      </div>
+    </div>
+    <img src="assets/img/perfil/perfil-hero.svg" width="511" height="481" fetchpriority="high" alt="Fábio Heitor" class="w-60 md:w-[44%]">
+  </section>
+  <section>
+    <h2>Áreas de atuação</h2>
+    <p>Onde aplico meus conhecimentos em tecnologia e design.</p>
+    <ul class="tiles areas">
+      <li class="ink gap-2"><img class="w-14 md:w-24" src="assets/img/icons/Monitor.svg" alt="">FRONT-END</li>
+      <li class="line">BACK-END</li>
+      <li class="line">UX/UI</li>
+      <li class="line">BANCO DE DADOS</li>
+    </ul>
+  </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <p>Tecnologias e ferramentas que fazem parte do meu processo.</p>
+    <ul class="tiles tech">
+      <li class="ink amber">HTML</li><li>JAVASCRIPT</li><li>PYTHON</li>
+      <li>VUE.JS</li><li>FIGMA</li><li class="ink amber">CSS</li>
+      <li>GIT</li><li class="ink amber">SQL</li><li>TAILWIND CSS</li>
+    </ul>
+  </section>
+  <section id="projetos">
+    <h2>Projetos</h2>
+    <p>Projetos desenvolvidos recentemente.</p>
+    <div class="mx-auto grid max-w-[977px] font-mono font-bold md:grid-cols-[1.75fr_1fr]">
+      <article class="card ink flex min-h-[410px] flex-col justify-between gap-8 rounded p-6 md:min-h-[540px] lg:min-h-[618px] lg:px-16">
+        <span id="number" class="text-xl">01</span>
+        <div aria-live="polite" aria-atomic="true">
+          <h3 class="w-fit border-b pb-2 text-2xl lg:text-[32px]" id="title">FLORA WEB</h3>
+          <p class="mt-3 max-w-[30ch] text-lg leading-snug lg:text-2xl" id="description">Mapa interativo para consultar árvores, descobrir espécies e acompanhar a arborização do bairro Potengi, em Natal.</p>
+          <p class="mt-8 text-base lg:text-xl" id="stack">Vue.js • Tailwind CSS</p>
         </div>
-        <div class="hero-perfil">
-            <img src="assets/img/perfil/perfil-hero.svg" alt="Foto de perfil de Fábio Heitor">
+        <div class="flex gap-3">
+          <a class="btn ink amber flex-1" id="demo" href="https://floraweb-meg-cdpb.vercel.app/">VER PROJETO</a>
+          <a class="btn line flex-1" id="repo" hidden>GITHUB</a>
         </div>
-    </section>
-
-    <section class="areas">
-        <div class="area-text">
-            <div class="titulo">
-                <h2>ÁREAS DE ATUAÇÃO</h2>
-            </div>
-            <div class="subtitulo">
-                <h3>Onde estou desenvolvendo meus conhecimentos em tecnologia e design</h3>
-            </div>
-        </div>
-        <div class="mosaico">
-            <div class="areas-grid">
-                <button class="area-card area-card--active" type="button">
-                    <img src="assets/img/icons/Monitor.svg" alt="Ícone Front-End">
-                    <h3>FRONT-END</h3>
-                    <div class="area-info">
-                        <p>Desenvolvimento de interfaces web responsivas e interativas.</p>
-                        <span>HTML · CSS · JAVASCRIPT</span>
-                    </div>
-                </button>
-
-                <button class="area-card" type="button">
-                    <img src="assets/img/icons/Programming.svg" alt="Ícone Back-End">
-                    <h3>BACK-END</h3>
-                    <div class="area-info">
-                        <p>Desenvolvimento da lógica, APIs e integração de sistemas.</p>
-                        <span>PYTHON · APIs · BANCO DE DADOS</span>
-                    </div>
-                </button>
-
-                <button class="area-card" type="button">
-                    <img src="assets/img/icons/Layout.svg" alt="Ícone UX/UI">
-                    <h3>UX/UI</h3>
-                    <div class="area-info">
-                        <p>Interfaces, wireframes e protótipos focados no usuário.</p>
-                        <span>FIGMA · WIREFRAMES · PROTÓTIPOS</span>
-                    </div>
-                </button>
-
-                <button class="area-card" type="button">
-                    <img src="assets/img/icons/Database.svg" alt="Ícone Banco de Dados">
-                    <h3>BANCO DE DADOS</h3>
-                    <div class="area-info">
-                        <p>Modelagem e gerenciamento de dados.</p>
-                        <span>SQL · DER · MODELAGEM</span>
-                    </div>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <section class="skills" id="skills">
-        <div class="section-header">
-            <h2>SKILLS</h2>
-            <p>Tecnologias e ferramentas que fazem parte do meu processo atual de aprendizagem.</p>
-        </div>
-
-        <div class="skills-mosaic">
-            <article class="skill-card skill-html">
-                <h3>HTML</h3>
-            </article>
-            <article class="skill-card skill-css">
-                <h3>CSS</h3>
-            </article>
-            <article class="skill-card skill-sass">
-                <h3>SASS</h3>
-            </article>
-            <article class="skill-card skill-javascript">
-                <h3>JAVASCRIPT</h3>
-            </article>
-            <article class="skill-card skill-python">
-                <h3>PYTHON</h3>
-            </article>
-            <article class="skill-card skill-figma">
-                <h3>FIGMA</h3>
-            </article>
-            <article class="skill-card skill-git">
-                <h3>GIT</h3>
-            </article>
-            <article class="skill-card skill-sql">
-                <h3>SQL</h3>
-            </article>
-            <article class="skill-card skill-der">
-                <h3>DER</h3>
-            </article>
-        </div>
-    </section>
-
-    <section class="projects" id="projetos">
-        <div class="section-header">
-            <h2>PROJETOS</h2>
-            <p>Projetos desenvolvidos recentemente.</p>
-        </div>
-
-        <div class="projects-mosaic">
-            <article class="project-main" id="project-main">
-                <span class="project-number">01</span>
-                <div class="project-content">
-                    <h3 id="project-title">FRNLP SCOREBOARD</h3>
-                    <p id="project-description">
-                        Sistema de gerenciamento e visualização de placares para competições de jiu-jitsu.
-                    </p>
-                    <div class="project-technologies" id="project-technologies">
-                        <span>HTML</span>
-                        <span>•</span>
-                        <span>CSS</span>
-                        <span>•</span>
-                        <span>JS</span>
-                    </div>
-                    <div class="project-buttons">
-                        <a href="https://frnlp-scoreboard-system.vercel.app/" id="project-link" class="btn-project"
-                            target="_blank" rel="noopener noreferrer">
-                            VER PROJETO
-                        </a>
-                        <a href="https://github.com/fabheit3886/frnlp-scoreboard-system" id="project-github"
-                            class="btn-github" target="_blank" rel="noopener noreferrer">
-                            GITHUB
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <button class="project-secondary" data-project="cajufestival" type="button">
-                <span class="project-number">02</span>
-                <h3>CAJUFESTIVAL</h3>
-            </button>
-
-            <button class="project-secondary" data-project="portfolio" type="button">
-                <span class="project-number">03</span>
-                <h3>PORTFOLIO</h3>
-            </button>
-        </div>
-    </section>
-
-    <section class="about" id="sobre">
-        <div class="section-header">
-            <h2>SOBRE MIM</h2>
-            <p>Conheça um pouco mais sobre mim e minha trajetória na tecnologia.</p>
-        </div>
-
-        <div class="about-content">
-            <div class="about-image">
-                <img src="assets/img/perfil/perfil-sobre.svg" alt="Fábio Heitor tirando uma selfie">
-            </div>
-
-            <div class="about-info">
-                <div class="about-intro">
-                    <h3>FÁBIO HEITOR</h3>
-                    <span>UX/UI Designer & Web Developer</span>
-                </div>
-
-                <div class="about-details">
-                    <div class="detail">
-                        <h4>FORMAÇÃO</h4>
-                        <p>Informática para Internet - IFRN</p>
-                        <p>Redes de computadores - IMD/UFRN</p>
-                    </div>
-                    <div class="detail">
-                        <h4>LOCALIZAÇÃO</h4>
-                        <p>Natal, Rio Grande do Norte</p>
-                    </div>
-                    <div class="detail">
-                        <h4>ÁREA</h4>
-                        <p>UX/UI & Front-End</p>
-                        <p>Full-Stack Dev</p>
-                    </div>
-                    <div class="detail">
-                        <h4>WHATSAPP</h4>
-                        <p>+55 84 99417-6492</p>
-                    </div>
-                    <div class="detail">
-                        <h4>EMAIL</h4>
-                        <p>fabioheitorbp@gmail.com</p>
-                    </div>
-                    <div class="detail">
-                        <h4>INSTAGRAM</h4>
-                        <p>@fabioheitorp_</p>
-                    </div>
-                </div>
-
-                <a href="https://github.com/fabheit3886" class="about-button" target="_blank" rel="noopener noreferrer">
-                    VER GITHUB
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="logo">
-            <a href="index.html"><img src="assets/img/icons/logo.svg" alt="Logo Fábio Heitor"></a>
-        </div>
-        <div class="direitos">
-            <span>© 2026 Fábio Heitor — Todos os direitos reservados.</span>
-        </div>
+      </article>
+      <div class="grid grid-cols-1 md:grid-rows-3" id="choices" aria-label="Outros projetos"></div>
+    </div>
+  </section>
+  <section id="sobre">
+    <h2>Sobre mim</h2>
+    <p>Conheça um pouco mais sobre minha trajetória na tecnologia.</p>
+    <div class="flex flex-col items-center gap-5 md:flex-row md:justify-around">
+      <img src="assets/img/perfil/perfil-sobre.svg" width="511" height="481" loading="lazy" alt="Fábio Heitor tirando uma selfie" class="w-56 md:w-[40%]">
+      <div class="min-w-0 md:w-1/2">
+        <h3 class="display text-center md:text-left">Fábio Heitor</h3>
+        <p class="text-center font-bold md:text-left lg:text-xl">UX/UI Designer &amp; Web Developer</p>
+        <dl class="my-7 grid gap-5 sm:grid-cols-2 lg:gap-y-12">
+          <div><dt>FORMAÇÃO</dt><dd>Informática para Internet – IFRN<br>Redes de Computadores – IMD/UFRN</dd></div>
+          <div><dt>LOCALIZAÇÃO</dt><dd>Natal, Rio Grande do Norte</dd></div>
+          <div><dt>ÁREA</dt><dd>UX/UI e desenvolvimento web</dd></div>
+          <div><dt>WHATSAPP</dt><dd><a href="https://wa.me/5584994176492">+55 84 99417-6492</a></dd></div>
+          <div><dt>EMAIL</dt><dd><a href="mailto:fabioheitorbp@gmail.com">fabioheitorbp@gmail.com</a></dd></div>
+          <div><dt>INSTAGRAM</dt><dd><a href="https://www.instagram.com/fabioheitorp_/">@fabioheitorp_</a></dd></div>
+        </dl>
+        <a class="btn ink w-full max-w-[430px]" href="https://github.com/fabheit3886">Ver GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="bg-deep">
+  <div class="wrap flex flex-col items-center justify-between gap-4 py-7 md:flex-row">
+    <a href="#inicio"><img src="assets/img/icons/logo.svg" alt="Fábio.dev — voltar ao início"></a>
+    <p class="text-center text-sm font-semibold">© 2026 Fábio Heitor — Todos os direitos reservados.</p>
         <div class="social">
             <a href="https://github.com/fabheit3886" aria-label="GitHub"><img src="assets/img/icons/github.svg"
                     alt="GitHub"></a>
@@ -272,8 +118,7 @@
             <a href="https://www.instagram.com/fabioheitorp_/" aria-label="Instagram"><img
                     src="assets/img/icons/instagram.svg" alt="Instagram"></a>
         </div>
-    </footer>
-    <script src="assets/js/script.js"></script>
+  </div>
+</footer>
 </body>
-
 </html>
